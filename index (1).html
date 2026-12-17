@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAROUK XIT</title>
+<style>
+:root{--bg:#120709;--panel:#1a1012;--line:#2c1a1d;--red:#e11d2e;--txt:#f5f1f1;--mute:#9b8a8c;--ok:#2bb673}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(120% 60% at 50% 0,#2a0b10 0,var(--bg) 60%) no-repeat,var(--bg);color:var(--txt)}
+button,input,select{font:inherit}
+.hide{display:none!important}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash h1{margin:0;font-size:clamp(1.9rem,9vw,3rem);font-weight:900;letter-spacing:.14em;direction:ltr}
+#splash h1 span,.brand span{color:var(--red)}
+.sring{position:relative;width:150px;height:150px;margin-bottom:30px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#3a0e15 0,transparent 70%);animation:glow 2.4s ease-in-out infinite}
+.sring::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 65%,#fff 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 1.6s linear infinite}
+.sring span{font-size:5rem;font-weight:900;line-height:1;direction:ltr;background:linear-gradient(110deg,#fff 15%,#ff3b4d 35%,#ffd36b 50%,#ff3b4d 65%,#fff 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:fIn 1s cubic-bezier(.2,1.4,.3,1) both,fShine 1.4s linear .9s infinite,fGlow 1.2s ease-in-out .9s infinite}
+.sring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ff3b4d;animation:burst 1.3s ease-out infinite}
+@keyframes fIn{0%{opacity:0;transform:scale(0) rotate(-200deg);filter:blur(14px)}60%{opacity:1;transform:scale(1.35) rotate(12deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes fShine{to{background-position:-250% 0}}
+@keyframes fGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(225,29,46,.5))}50%{filter:drop-shadow(0 0 22px rgba(255,90,100,.95))}}
+@keyframes burst{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+#bar{margin-top:36px;width:45%;max-width:220px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--red);animation:f 2s linear forwards}
+@keyframes f{to{width:100%}}
+
+/* header */
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(16px,env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--line)}
+.brand{direction:ltr;text-align:left}
+.brand b{display:block;font-size:1.6rem;font-weight:900}
+.brand small{letter-spacing:.3em;color:var(--mute);font-size:.7rem}
+.tools{display:flex;align-items:center;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:#0c0607;border:1px solid var(--line);font-size:.75rem;letter-spacing:.2em;direction:ltr;color:var(--txt);font-family:inherit}
+button.pill{cursor:pointer}
+button.pill:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.btn{border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+
+/* hero */
+.hero{text-align:center;padding:30px 0 10px}
+.key{position:relative;width:150px;height:150px;margin:0 auto 16px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#3a0e15 0,transparent 70%);animation:glow 2.4s ease-in-out infinite}
+.key::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 65%,#fff 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 3s linear infinite}
+.key svg{width:64px;height:64px;animation:drop 1.6s ease-in-out infinite}
+#login .key svg{animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-3px) scale(1)}50%{transform:translateY(3px) scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{box-shadow:0 0 38px rgba(255,255,255,.25)}}
+@keyframes drop{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+.free{color:var(--red);font-weight:800;font-size:1.15rem}
+.hero h2{font-size:2.1rem;line-height:1.5;margin:22px 0 8px;font-weight:900;background:linear-gradient(110deg,#fff 15%,#ff3b4d 35%,#ffd36b 50%,#ff3b4d 65%,#fff 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both,shine 3.2s linear 1.2s infinite,pulse 2.4s ease-in-out 1.2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.8);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 4px rgba(225,29,46,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,59,77,.85))}}
+.hero p{color:var(--mute);margin:0 0 22px}
+
+/* card */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0e0809;color:var(--txt)}
+select option{background:#0e0809}
+.tabs{display:flex;gap:10px;margin:12px 0 6px}
+.tab{flex:1;padding:12px 6px;border-radius:12px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer;font-weight:700}
+.tab.on{background:#fff;color:#120709}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#150d0f}
+.item span{overflow:hidden;text-overflow:ellipsis}
+.item.edit{flex-direction:column;align-items:stretch}
+.acts{display:flex;gap:8px}
+.empty{text-align:center;color:var(--mute);padding:34px 0 22px}
+
+/* admin */
+.sec{margin:18px 0 8px;font-weight:700}
+.stack{display:grid;gap:10px}
+.msg{font-size:.9rem;min-height:1.2em;color:var(--mute)}
+.msg.bad{color:#ff6b78}.msg.good{color:var(--ok)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){#bar i{animation-duration:.01s}.hero h2,.key,.key::before,.key svg,#login .key svg,.sring,.sring::before,.sring::after,.sring span{animation:none}.sring span{background-position:50% 0}.hero h2{background-position:50% 0}}
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+
+<div id="splash"><div class="sring"><span>F</span></div><h1>FAROUK <span>XIT</span></h1><div id="bar"><i></i></div></div>
+
+<!-- User portal -->
+<div id="portal" class="wrap hide">
+  <header>
+    <div class="brand"><b>FAROUK <span>XIT</span></b><small>ACCESS PORTAL</small></div>
+    <div class="tools">
+      <button class="pill" id="adminBtn">ADMIN <i></i></button>
+      <div class="pill">ONLINE <i></i></div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="key"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></div>
+    <div class="free">تنزيل مجاني</div>
+    <h2>أهلاً بك في FAROUK XIT</h2>
+    <p>حمّل التطبيقات والألعاب والملفات من هنا</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <input id="q" type="search" placeholder="ابحث عن تطبيق أو لعبة أو ملف..." aria-label="بحث">
+      <button class="btn" id="searchBtn">بحث</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="items"></div>
+  </div>
+</div>
+
+<!-- Admin login -->
+<div id="login" class="wrap hide">
+  <div class="top"><div class="brand"><b>FAROUK <span>XIT</span></b><small>ADMIN ACCESS</small></div><button class="btn ghost" data-back>رجوع</button></div>
+  <div class="hero" style="padding-top:26px">
+    <div class="key"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="free">منطقة المشرف</div>
+    <h2>دخول المشرف</h2>
+    <p>اكتب الكود للمتابعة</p>
+  </div>
+  <div class="card stack">
+    <label for="pw" id="pwLabel">كود المشرف</label>
+    <input id="pw" type="password" autocomplete="off" placeholder="اكتب الكود" style="direction:ltr;text-align:center;letter-spacing:.3em">
+    <div id="pw2wrap" class="hide stack">
+      <label for="pw2">أعد كتابة الكود</label>
+      <input id="pw2" type="password" autocomplete="off" placeholder="أعد الكود" style="direction:ltr;text-align:center;letter-spacing:.3em">
+    </div>
+    <button class="btn" id="loginBtn">دخول</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</div>
+
+<!-- Admin panel (only after login) -->
+<div id="admin" class="wrap hide">
+  <div class="top"><b>لوحة المشرف</b><button class="btn ghost" id="logout">خروج</button></div>
+  <div class="card stack" style="margin-top:20px">
+    <b>إضافة ملف</b>
+    <input id="aTitle" placeholder="اسم الملف">
+    <label for="aFile">اختر ملفًا من جهازك</label>
+    <input id="aFile" type="file">
+    <label for="aUrl">أو ضع رابط ملف</label>
+    <input id="aUrl" type="url" inputmode="url" placeholder="https://example.com/file.apk" style="direction:ltr;text-align:left">
+    <select id="aCat" aria-label="القسم"></select>
+    <button class="btn" id="addBtn">رفع وإضافة</button>
+    <div class="msg" id="addMsg"></div>
+  </div>
+  <div class="card stack" style="margin-top:12px">
+    <b>تغيير كود المشرف</b>
+    <input id="newCode" type="password" autocomplete="off" placeholder="الكود الجديد" style="direction:ltr;text-align:center;letter-spacing:.3em">
+    <button class="btn ghost" id="codeBtn">حفظ الكود الجديد</button>
+    <div class="msg" id="codeMsg"></div>
+  </div>
+  <div class="sec">الملفات المضافة</div>
+  <div id="adminItems"></div>
+</div>
+
+<script>
+/* ===== إعدادات الربط (انسخها من Supabase) ===== */
+var CONFIG = {
+  url: 'PASTE_SUPABASE_URL',
+  key: 'PASTE_SUPABASE_ANON_KEY',
+  email: 'admin@farouk-xit.app'
+};
+/* ============================================== */
+
+var REMOTE = !/PASTE_/.test(CONFIG.url + CONFIG.key) && !!window.supabase;
+var sb = REMOTE ? window.supabase.createClient(CONFIG.url, CONFIG.key, {auth:{persistSession:false, autoRefreshToken:false}}) : null;
+
+var CATS = [
+  {id:'proxy', name:'بروكسي', n:1},
+  {id:'mod',   name:'MOD Menu', n:2},
+  {id:'cheat', name:'قلتشات', n:3}
+];
+var mem = {};
+function load(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return mem[k] !== undefined ? mem[k] : d; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ mem[k] = v; } }
+function $(id){ return document.getElementById(id); }
+var PRESET = '-532509573';
+function getPw(){ return load('fxit_pw', '') || PRESET; }
+function hash(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); }
+
+var items = [];
+var loadErr = '';
+var cat = 'mod';
+var isAdmin = false;
+
+function show(id){
+  ['portal','login','admin'].forEach(function(x){ $(x).classList.toggle('hide', x !== id); });
+  window.scrollTo(0, 0);
+}
+setTimeout(function(){ $('splash').classList.add('out'); show('portal'); }, 2000);
+
+/* ---- data layer ---- */
+async function loadItems(){
+  loadErr = '';
+  if (REMOTE){
+    var r = await sb.from('files').select('*').order('created_at', {ascending:false});
+    if (r.error){ loadErr = 'تعذّر تحميل الملفات. تأكد من إعدادات الربط.'; items = []; }
+    else items = r.data || [];
+  } else {
+    items = load('fxit_items', []);
+  }
+  renderItems(); if (isAdmin) renderAdmin();
+}
+
+/* ---- portal ---- */
+function renderTabs(){
+  $('tabs').innerHTML = '';
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'tab' + (c.id === cat ? ' on' : '');
+    b.textContent = c.n + ' · ' + c.name;
+    b.onclick = function(){ cat = c.id; $('q').value = ''; renderTabs(); renderItems(); };
+    $('tabs').appendChild(b);
+  });
+}
+function download(it){
+  var a = document.createElement('a');
+  a.href = it.url; a.download = it.title; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function renderItems(){
+  var q = $('q').value.trim().toLowerCase();
+  var list = items.filter(function(i){ return q ? i.title.toLowerCase().indexOf(q) > -1 : i.cat === cat; });
+  var box = $('items'); box.innerHTML = '';
+  if (!list.length){
+    var p = document.createElement('div'); p.className = 'empty';
+    p.textContent = loadErr || (q ? 'لا توجد نتائج لبحثك.' : 'لا توجد عناصر في هذا القسم بعد');
+    box.appendChild(p); return;
+  }
+  list.forEach(function(it){
+    var d = document.createElement('div'); d.className = 'item';
+    var s = document.createElement('span'); s.textContent = it.title;
+    var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'تنزيل';
+    b.onclick = function(){ download(it); };
+    d.appendChild(s); d.appendChild(b); box.appendChild(d);
+  });
+}
+$('searchBtn').onclick = renderItems;
+$('q').addEventListener('input', renderItems);
+
+/* ---- admin access ---- */
+$('adminBtn').onclick = function(){
+  if (isAdmin){ openAdmin(); return; }
+  $('pwLabel').textContent = 'كود المشرف';
+  $('pw2wrap').classList.add('hide');
+  $('pw').value = ''; $('loginMsg').textContent = '';
+  show('login'); $('pw').focus();
+};
+document.querySelectorAll('[data-back]').forEach(function(b){ b.onclick = function(){ show('portal'); }; });
+$('loginBtn').onclick = async function(){
+  var m = $('loginMsg'), p = $('pw').value;
+  m.className = 'msg bad';
+  if (!p){ m.textContent = 'اكتب الكود أولًا.'; return; }
+  if (REMOTE){
+    m.className = 'msg'; m.textContent = 'جارٍ التحقق…';
+    var r = await sb.auth.signInWithPassword({email: CONFIG.email, password: p});
+    if (r.error){ m.className = 'msg bad'; m.textContent = 'الكود غير صحيح.'; return; }
+  } else if (hash(p) !== getPw()){ m.textContent = 'الكود غير صحيح.'; return; }
+  isAdmin = true; openAdmin();
+};
+$('pw').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('loginBtn').click(); });
+$('logout').onclick = async function(){
+  if (REMOTE) await sb.auth.signOut();
+  isAdmin = false; show('portal'); renderItems();
+};
+
+/* ---- admin panel ---- */
+CATS.forEach(function(c){
+  var o = document.createElement('option'); o.value = c.id; o.textContent = c.n + ' · ' + c.name; $('aCat').appendChild(o);
+});
+function openAdmin(){ if (!isAdmin) return; renderAdmin(); show('admin'); }
+function validUrl(u){ return /^https?:\/\//i.test(u); }
+
+var editing = null;
+function renderAdmin(){
+  var box = $('adminItems'); box.innerHTML = '';
+  if (!items.length){ box.innerHTML = '<div class="empty">لم تضف أي ملف بعد.</div>'; return; }
+  items.forEach(function(it){
+    var d = document.createElement('div');
+    if (editing === it.id){
+      d.className = 'item edit';
+      var t = document.createElement('input'); t.value = it.title; t.placeholder = 'اسم الملف';
+      var u = document.createElement('input'); u.value = it.url; u.placeholder = 'الرابط'; u.style.direction = 'ltr'; u.style.textAlign = 'left';
+      var c = document.createElement('select');
+      CATS.forEach(function(x){ var o = document.createElement('option'); o.value = x.id; o.textContent = x.n + ' · ' + x.name; if (x.id === it.cat) o.selected = true; c.appendChild(o); });
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var ok = document.createElement('button'); ok.className = 'btn'; ok.textContent = 'حفظ';
+      ok.onclick = async function(){
+        var nt = t.value.trim(), nu = u.value.trim();
+        if (!nt || !validUrl(nu)) return;
+        if (REMOTE){
+          var r = await sb.from('files').update({title: nt, url: nu, cat: c.value}).eq('id', it.id);
+          if (r.error){ alert('تعذّر الحفظ.'); return; }
+        } else {
+          it.title = nt; it.url = nu; it.cat = c.value; save('fxit_items', items);
+        }
+        editing = null; loadItems();
+      };
+      var no = document.createElement('button'); no.className = 'btn ghost'; no.textContent = 'إلغاء';
+      no.onclick = function(){ editing = null; renderAdmin(); };
+      acts.appendChild(ok); acts.appendChild(no);
+      d.appendChild(t); d.appendChild(u); d.appendChild(c); d.appendChild(acts);
+    } else {
+      d.className = 'item';
+      var s2 = document.createElement('span');
+      var cc = CATS.filter(function(x){ return x.id === it.cat; })[0];
+      s2.textContent = it.title + ' — ' + cc.name;
+      var acts2 = document.createElement('div'); acts2.className = 'acts';
+      var ed = document.createElement('button'); ed.className = 'btn ghost'; ed.textContent = 'تعديل';
+      ed.onclick = function(){ editing = it.id; renderAdmin(); };
+      var del = document.createElement('button'); del.className = 'btn ghost'; del.textContent = 'حذف';
+      del.onclick = async function(){
+        if (REMOTE){
+          if (it.path) await sb.storage.from('files').remove([it.path]);
+          var r = await sb.from('files').delete().eq('id', it.id);
+          if (r.error){ alert('تعذّر الحذف.'); return; }
+        } else {
+          items = items.filter(function(x){ return x.id !== it.id; }); save('fxit_items', items);
+        }
+        loadItems();
+      };
+      acts2.appendChild(ed); acts2.appendChild(del);
+      d.appendChild(s2); d.appendChild(acts2);
+    }
+    box.appendChild(d);
+  });
+}
+
+$('addBtn').onclick = async function(){
+  var t = $('aTitle').value.trim(), u = $('aUrl').value.trim(), f = $('aFile').files[0], m = $('addMsg');
+  m.className = 'msg bad';
+  if (!t){ m.textContent = 'اكتب اسم الملف.'; return; }
+  if (!f && !validUrl(u)){ m.textContent = 'اختر ملفًا أو ضع رابطًا صحيحًا يبدأ بـ http أو https.'; return; }
+  if (f && !REMOTE){ m.textContent = 'رفع الملفات يحتاج ربط Supabase. استخدم الرابط حاليًا.'; return; }
+
+  var btn = $('addBtn'); btn.disabled = true;
+  m.className = 'msg'; m.textContent = f ? 'جارٍ رفع الملف…' : 'جارٍ الإضافة…';
+  var rowUrl = u, path = null;
+
+  if (f){
+    var safe = f.name.replace(/[^A-Za-z0-9._-]/g, '_');
+    path = Date.now() + '-' + safe;
+    var up = await sb.storage.from('files').upload(path, f, {contentType: f.type || 'application/octet-stream'});
+    if (up.error){ btn.disabled = false; m.className = 'msg bad'; m.textContent = 'فشل رفع الملف: ' + up.error.message; return; }
+    rowUrl = sb.storage.from('files').getPublicUrl(path, {download: safe}).data.publicUrl;
+  }
+
+  if (REMOTE){
+    var ins = await sb.from('files').insert({title: t, url: rowUrl, path: path, cat: $('aCat').value});
+    if (ins.error){ btn.disabled = false; m.className = 'msg bad'; m.textContent = 'تعذّر حفظ الملف: ' + ins.error.message; return; }
+  } else {
+    items.unshift({id: Date.now(), title: t, url: rowUrl, cat: $('aCat').value});
+    save('fxit_items', items);
+  }
+  btn.disabled = false;
+  $('aTitle').value = ''; $('aUrl').value = ''; $('aFile').value = '';
+  m.className = 'msg good'; m.textContent = 'تمت إضافة الملف.';
+  loadItems();
+};
+
+$('codeBtn').onclick = async function(){
+  var v = $('newCode').value, m = $('codeMsg');
+  if (v.length < 6){ m.className = 'msg bad'; m.textContent = 'الكود يجب أن يكون 6 أحرف أو أرقام على الأقل.'; return; }
+  if (REMOTE){
+    var r = await sb.auth.updateUser({password: v});
+    if (r.error){ m.className = 'msg bad'; m.textContent = 'تعذّر تغيير الكود.'; return; }
+  } else save('fxit_pw', hash(v));
+  $('newCode').value = '';
+  m.className = 'msg good'; m.textContent = 'تم حفظ الكود الجديد.';
+};
+
+renderTabs(); loadItems();
+</script>
+</body>
+</html>
