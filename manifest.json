@@ -1,0 +1,17 @@
+{
+  "name": "FAROUK XIT",
+  "short_name": "FAROUK XIT",
+  "description": "حمّل التطبيقات والألعاب والملفات من هنا",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120709",
+  "theme_color": "#120709",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
