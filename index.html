@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html><html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,8 +11,6 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background
 button,input,select{font:inherit}
 .hide{display:none!important}
 .mute{color:var(--mute)}
-
-/* splash */
 #splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash h1{margin:0;font-size:clamp(1.9rem,9vw,3rem);font-weight:900;letter-spacing:.14em;direction:ltr}
@@ -29,8 +26,6 @@ button,input,select{font:inherit}
 #bar{margin-top:36px;width:45%;max-width:220px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:var(--red);animation:f 2s linear forwards}
 @keyframes f{to{width:100%}}
-
-/* layout */
 .wrap{max-width:560px;margin:0 auto;padding:0 18px 30px}
 header,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(16px,env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--line)}
 .brand{direction:ltr;text-align:left}
@@ -44,8 +39,6 @@ button.pill{cursor:pointer}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn:disabled{opacity:.5;cursor:default}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
-
-/* hero */
 .hero{text-align:center;padding:30px 0 10px}
 .key{position:relative;width:150px;height:150px;margin:0 auto 16px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#3a0e15 0,transparent 70%);animation:glow 2.4s ease-in-out infinite}
 .key::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 65%,#fff 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 3s linear infinite}
@@ -61,8 +54,6 @@ button.pill{cursor:pointer}
 @keyframes shine{to{background-position:-250% 0}}
 @keyframes pulse{0%,100%{filter:drop-shadow(0 0 4px rgba(225,29,46,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,59,77,.85))}}
 .hero p{color:var(--mute);margin:0 0 22px}
-
-/* cards & inputs */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
 .row{display:flex;gap:10px}
 .row input{flex:1;min-width:0}
@@ -76,8 +67,6 @@ select option{background:#0e0809}
 .item.edit{flex-direction:column;align-items:stretch}
 .acts{display:flex;gap:8px}
 .empty{text-align:center;color:var(--mute);padding:34px 0 22px}
-
-/* file view */
 .detail{text-align:center;padding:24px 16px 18px}
 .fcard{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--red);color:#fff;border-radius:14px;padding:16px;margin-top:6px;text-align:right}
 .fcard .ftxt{display:grid;gap:4px;min-width:0}
@@ -87,39 +76,27 @@ select option{background:#0e0809}
 .fdl svg{width:26px;height:26px}
 .dbtns{display:flex;gap:10px;margin-top:16px}
 .dbtns .btn{flex:1}
-
-/* admin */
 .sec{margin:18px 0 8px;font-weight:700}
 .stack{display:grid;gap:10px}
 .msg{font-size:.9rem;min-height:1.2em;color:var(--mute)}
 .msg.bad{color:#ff6b78}.msg.good{color:var(--ok)}
-
 @media (prefers-reduced-motion:reduce){#bar i{animation-duration:.01s}.hero h2,.key,.key::before,.key svg,#login .key svg,.sring,.sring::before,.sring::after,.sring span{animation:none}.sring span{background-position:50% 0}.hero h2{background-position:50% 0}}
 </style>
 </head>
 <body>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-
-<div id="splash"><div class="sring"><span>F</span></div><h1>FAROUK <span>XIT</span></h1><div id="bar"><i></i></div></div>
-
-<!-- User portal -->
-<div id="portal" class="wrap hide">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><div id="splash"><div class="sring"><span>F</span></div><h1>FAROUK <span>XIT</span></h1><div id="bar"><i></i></div></div><div id="portal" class="wrap hide">
   <header>
     <div class="brand"><b>FAROUK <span>XIT</span></b><small>ACCESS PORTAL</small></div>
     <div class="tools">
       <button class="pill" id="adminBtn">ADMIN <i></i></button>
       <div class="pill">ONLINE <i></i></div>
     </div>
-  </header>
-
-  <div class="hero">
+  </header>  <div class="hero">
     <div class="key"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></div>
     <div class="free">تنزيل مجاني</div>
     <h2>أهلاً بك في FAROUK XIT</h2>
     <p>حمّل التطبيقات والألعاب والملفات من هنا</p>
-  </div>
-
-  <div class="card">
+  </div>  <div class="card">
     <div class="row">
       <input id="q" type="search" placeholder="ابحث عن تطبيق أو لعبة أو ملف..." aria-label="بحث">
       <button class="btn" id="searchBtn">بحث</button>
@@ -127,10 +104,7 @@ select option{background:#0e0809}
     <div class="tabs" id="tabs"></div>
     <div id="items"></div>
   </div>
-</div>
-
-<!-- File view -->
-<div id="detail" class="wrap hide">
+</div><div id="detail" class="wrap hide">
   <div class="top"><div class="brand"><b>FAROUK <span>XIT</span></b><small>FILE</small></div></div>
   <div class="card detail">
     <div class="sring" style="margin:0 auto 18px"><span>F</span></div>
@@ -146,10 +120,7 @@ select option{background:#0e0809}
     </div>
     <div class="msg" id="dMsg" style="margin-top:12px"></div>
   </div>
-</div>
-
-<!-- Admin login -->
-<div id="login" class="wrap hide">
+</div><div id="login" class="wrap hide">
   <div class="top"><div class="brand"><b>FAROUK <span>XIT</span></b><small>ADMIN ACCESS</small></div><button class="btn ghost" data-back>رجوع</button></div>
   <div class="hero" style="padding-top:26px">
     <div class="key"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -163,10 +134,7 @@ select option{background:#0e0809}
     <button class="btn" id="loginBtn">دخول</button>
     <div class="msg" id="loginMsg"></div>
   </div>
-</div>
-
-<!-- Admin panel -->
-<div id="admin" class="wrap hide">
+</div><div id="admin" class="wrap hide">
   <div class="top"><b>لوحة المشرف</b><button class="btn ghost" id="logout">خروج</button></div>
   <div class="card stack" style="margin-top:20px">
     <b>إضافة ملف</b>
@@ -187,25 +155,22 @@ select option{background:#0e0809}
   </div>
   <div class="sec">الملفات المضافة</div>
   <div id="adminItems"></div>
-</div>
-
-<script>
-/* ===== إعدادات الربط (انسخها من Supabase) ===== */
+</div><script>
 var CONFIG = {
   url: 'https://qpgaplchqsdkdtuyilwn.supabase.co',
   key: 'sb_publishable_63LgWoX9JaBtIxa-8WDXBg_dNlExfnv',
   email: 'admin@farouk-xit.app'
 };
-/* ============================================== */
 
 var REMOTE = !!window.supabase;
 var sb = REMOTE ? window.supabase.createClient(CONFIG.url, CONFIG.key, {auth:{persistSession:false, autoRefreshToken:false}}) : null;
 
 var CATS = [
-  {id:'proxy', name:'بروكسي', n:1},
-  {id:'mod',   name:'MOD Menu', n:2},
-  {id:'cheat', name:'قلتشات', n:3}
+  {id:'proxy', name:'بروكسي 🧩', n:1},
+  {id:'mod',   name:'MOD Menu ⚙️', n:2},
+  {id:'cheat', name:'قلتشات 📂', n:3}
 ];
+
 var mem = {};
 function load(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return mem[k] !== undefined ? mem[k] : d; } }
 function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ mem[k] = v; } }
@@ -228,7 +193,6 @@ setTimeout(function(){
   show(deepId ? 'detail' : 'portal');
 }, 2000);
 
-/* ---- data layer ---- */
 async function loadItems(){
   loadErr = '';
   if (REMOTE){
@@ -245,7 +209,6 @@ async function loadItems(){
   if (deepId) renderDetail(deepId);
 }
 
-/* ---- portal ---- */
 function renderTabs(){
   $('tabs').innerHTML = '';
   CATS.forEach(function(c){
@@ -281,7 +244,6 @@ function renderItems(){
 $('searchBtn').onclick = renderItems;
 $('q').addEventListener('input', renderItems);
 
-/* ---- file view ---- */
 function findItem(id){
   return items.filter(function(x){ return String(x.id) === String(id); })[0] || null;
 }
@@ -339,7 +301,6 @@ $('shareBtn').onclick = function(){
   } else fallback();
 };
 
-/* ---- admin access ---- */
 $('adminBtn').onclick = function(){
   if (isAdmin){ openAdmin(); return; }
   $('pw').value = ''; $('loginMsg').textContent = '';
@@ -365,7 +326,6 @@ $('logout').onclick = async function(){
   isAdmin = false; show('portal'); renderItems();
 };
 
-/* ---- admin panel ---- */
 CATS.forEach(function(c){
   var o = document.createElement('option'); o.value = c.id; o.textContent = c.n + ' · ' + c.name; $('aCat').appendChild(o);
 });
@@ -433,13 +393,13 @@ $('addBtn').onclick = async function(){
     var safe = f.name.replace(/[^A-Za-z0-9._-]/g, '_');
     path = Date.now() + '-' + safe;
     var up = await sb.storage.from('xit-files').upload(path, f, {contentType: f.type || 'application/octet-stream'});
-    if (up.error){ btn.disabled = false; m.className = 'msg bad'; m.textContent = 'فشل رفع الملف: ' + up.error.message; return; }
+    if (up.error){ btn.disabled = false; m.className = 'msg bad'; m.textContent = ' ✖️ فشل رفع الملف: ' + up.error.message; return; }
     rowUrl = sb.storage.from('xit-files').getPublicUrl(path, {download: safe}).data.publicUrl;
   }
 
   var ins = await sb.from('files').insert({name: t, public_url: rowUrl, storage_path: path, category: $('aCat').value, size: f ? f.size : null});
   btn.disabled = false;
-  if (ins.error){ m.className = 'msg bad'; m.textContent = 'تعذّر حفظ الملف: ' + ins.error.message; return; }
+  if (ins.error){ m.className = 'msg bad'; m.textContent = '✖️ تعذّر حفظ الملف: ' + ins.error.message; return; }
   $('aTitle').value = ''; $('aUrl').value = ''; $('aFile').value = '';
   m.className = 'msg good'; m.textContent = 'تمت إضافة الملف.';
   loadItems();
@@ -456,6 +416,5 @@ $('codeBtn').onclick = async function(){
 
 renderTabs();
 loadItems();
-</script>
-</body>
-</html>
+</script></body>
+  </html>
