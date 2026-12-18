@@ -718,6 +718,11 @@ $('addBtn').onclick = async function(){
   if (im && im.size > 5 * 1024 * 1024){ m.textContent = 'الصورة أكبر من 5 ميجا.'; return; }
 
   var btn = $('addBtn'); btn.disabled = true;
+  var imBlob = null;
+  if (im){
+    try { imBlob = new Blob([await im.arrayBuffer()], {type: im.type || 'image/jpeg'}); }
+    catch(err){ btn.disabled = false; m.className = 'msg bad'; m.textContent = 'تعذّر قراءة الصورة من الجهاز. اختر الصورة من جديد ثم أعد المحاولة.'; return; }
+  }
   m.className = 'msg'; m.textContent = f ? 'جارٍ رفع الملف…' : 'جارٍ الإضافة…';
   var rowUrl = u, path = null;
 
@@ -735,14 +740,14 @@ $('addBtn').onclick = async function(){
   if ($('aCat').value === 'proxy' && kv) row.key_code = kv;
   if (im){
     imgPath = 'img-' + Date.now() + '-' + im.name.replace(/[^A-Za-z0-9._-]/g, '_');
-    var iu = await sb.storage.from('xit-files').upload(imgPath, im, {contentType: im.type || 'image/jpeg'});
-    if (iu.error){ btn.disabled = false; m.className = 'msg bad'; m.textContent = '✖️ فشل رفع الصورة: ' + iu.error.message; return; }
+    var iu = await sb.storage.from('xit-files').upload(imgPath, imBlob, {contentType: im.type || 'image/jpeg'});
+    if (iu.error){ if (path) await sb.storage.from('xit-files').remove([path]); btn.disabled = false; m.className = 'msg bad'; m.textContent = '✖️ فشل رفع الصورة: ' + iu.error.message; return; }
     row.image_url = sb.storage.from('xit-files').getPublicUrl(imgPath).data.publicUrl;
     row.image_path = imgPath;
   }
   var ins = await sb.from('files').insert(row);
   btn.disabled = false;
-  if (ins.error){ if (imgPath) await sb.storage.from('xit-files').remove([imgPath]); m.className = 'msg bad'; m.textContent = '✖️ تعذّر حفظ الملف: ' + ins.error.message; return; }
+  if (ins.error){ if (imgPath) await sb.storage.from('xit-files').remove([imgPath]); if (path) await sb.storage.from('xit-files').remove([path]); m.className = 'msg bad'; m.textContent = '✖️ تعذّر حفظ الملف: ' + ins.error.message; return; }
   $('aTitle').value = ''; $('aUrl').value = ''; $('aFile').value = ''; $('aImg').value = ''; $('aKey').value = '';
   $('aImgPrev').textContent = '🖼️'; $('aImgName').textContent = 'صورة بجانب الاسم (اختياري)';
   m.className = 'msg good'; m.textContent = 'تمت إضافة الملف.';
